@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\BarangController;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+
+use App\Models\Barang;
 use App\Models\Jurusan;
 use Illuminate\Support\Facades\Route;
 
@@ -90,3 +93,12 @@ Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakul
 Route::get('/matakuliah/create', [MatakuliahController::class, 'create'])->name('matakuliah.create');
 Route::post('/matakuliah', [MatakuliahController::class, 'store'])->name('matakuliah.store'); 
 Route::get('/matakuliah/{id}',  [MatakuliahController::class, 'show'])->name('matakuliah.show');
+
+//UTS
+Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
+Route::get('/barang/create', [BarangController::class, 'create'])->name('barang.create');
+Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
+
+//Pertemuan 7
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])->name('jurusan.edit');
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])->name('jurusan.update');
