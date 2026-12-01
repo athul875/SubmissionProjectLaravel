@@ -81,7 +81,7 @@ Route::get('/mahasiswa', [MahasiswaController::class, 'daftar'])->name('mahasisw
 Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])->name('mahasiswa.detail');
 
 // Route::get('/jurusan', [JurusanController::class, 'index']);
-// Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
+Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
 
 // Pertemuan 6
 Route::get('/jurusan', [JurusanController::class, 'index'])->name('jurusan.index');
@@ -100,5 +100,7 @@ Route::get('/barang/create', [BarangController::class, 'create'])->name('barang.
 Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
 
 //Pertemuan 7
-Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])->name('jurusan.edit');
-Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])->name('jurusan.update');
+Route::get('/jurusan/{id}/edit', [JurusanController::class, 'edit'])->name('jurusan.edit');
+Route::put('/jurusan/{id}', [JurusanController::class, 'update'])->name('jurusan.update');
+
+//Tugas Pertemuan 7
