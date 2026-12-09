@@ -1,0 +1,18 @@
+@extends('layout.join')
+@section('judul', 'Inner Join: Anggota dan Buku yang Dipinjam')
+@section('isi')
+<table>
+    <tr>
+        <th>No</th>
+        <th>Nama Anggota</th>
+        <th>Tanggal Pinjam</th>
+    </tr>
+    @foreach($data as $row)
+        <tr>
+            <td>{{ $loop->iteration }}</td>
+            <td>{{ $row->nama }}</td>
+            <td>{{ $row->tanggal_pinjam ?? 'Belum meminjam' }}</td>
+        </tr>
+    @endforeach
+</table>
+@endsection

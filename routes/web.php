@@ -5,6 +5,7 @@ use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\PeminjamanController;
 
 use App\Models\Barang;
 use App\Models\Jurusan;
@@ -99,8 +100,17 @@ Route::get('/barang', [BarangController::class, 'index'])->name('barang.index');
 Route::get('/barang/create', [BarangController::class, 'create'])->name('barang.create');
 Route::post('/barang', [BarangController::class, 'store'])->name('barang.store');
 
-//Pertemuan 7
+//Pertemuan 7 & 8
 Route::get('/jurusan/{id}/edit', [JurusanController::class, 'edit'])->name('jurusan.edit');
 Route::put('/jurusan/{id}', [JurusanController::class, 'update'])->name('jurusan.update');
 
-//Tugas Pertemuan 7
+//Pertemuan 9
+Route::get('/', fn()=>redirect('/inner'));
+Route::controller(PeminjamanController::class)->group(function() {
+    Route::get('/inner', 'inner');
+    Route::get('/left', 'left');
+    Route::get('/relasi', 'relasi');
+    Route::get('/aktif', 'aktif');
+    Route::get('/jumlah', 'jumlah');
+});
+    
